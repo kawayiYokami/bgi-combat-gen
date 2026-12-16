@@ -1,0 +1,13 @@
+{
+ "duration": 25,
+ "version": "7.2",
+ "operations": [
+  {
+   "name": "米提亚",
+   "condition": "(in-party(莱欧斯利) || in-party(赛诺) || in-party(桑多涅)) && e-ready(米提亚) && since(米提亚) > 18",
+   "action": "e, wait(0.3), q"
+  }
+ ],
+ "confidence": "低",
+ "note": "后台副C：短按 E 稳态炉心 25 秒持续雷伤，Q 给 3 枚递变信标。E CD 18 / Q CD 15。队伍里有站场输出（莱欧斯利、赛诺、桑多涅）时才走这条；一个都没有时改走主C档。手法来自 TapTap 青枫攻略，未实测。"
+}

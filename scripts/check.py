@@ -16,7 +16,7 @@
 
 源层（生成器）:
     - 模板不能嵌套（@ 出现在模板 action 里，BGI 不会二次展开）
-    - 角色/先手/兜底引用的 @模板 必须存在
+    - 角色/超前批/兜底引用的 @模板 必须存在
 """
 import json
 import os
@@ -420,7 +420,7 @@ def check_source():
                     if not (op.get("condition") or "").strip():
                         warn("%s：条件为空" % where)
 
-    for p, label in ((PRE, "先手"), (POST, "兜底")):
+    for p, label in ((PRE, "超前批"), (POST, "兜底")):
         if os.path.exists(p):
             for spec in json.load(open(p, encoding="utf-8")):
                 where = "%s %s" % (label, spec.get("name") or spec.get("character"))

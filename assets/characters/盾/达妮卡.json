@@ -1,0 +1,13 @@
+{
+ "duration": 20,
+ "version": "7.3",
+ "operations": [
+  {
+   "name": "达妮卡",
+   "condition": "e-ready(达妮卡) && since(达妮卡) > 20",
+   "action": "e, wait(0.3), q"
+  }
+ ],
+ "confidence": "低",
+ "note": "盾辅：E 准雷定锚 后台协同挂雷、双减抗、全队加攻（E CD 18 / Q CD 15）；每次出场直接 E、Q 连点，20 秒一轮。永远走盾档，不拆副C档。手法来自攻略，未实测。"
+}

@@ -1,10 +1,10 @@
-"""把 generator/characters 下的角色文档，生成 BetterGI 的 JSON 战斗策略。
+"""把 assets/characters 下的角色文档，生成 BetterGI 的 JSON 战斗策略。
 
 数据来源（全手写，不依赖 gcsim）：
-    generator/characters/<定位>/<官方中文名>.json   每个角色一个文档，内含多条操作
-    generator/templates/<模板名>.json               动作模板，角色文档用 @模板名 引用
-    generator/pre_actions.json                      先手动作（Index 1~9）
-    generator/post_actions.json                     兜底动作（排在所有角色之后，优先级最低）
+    assets/characters/<定位>/<官方中文名>.json   每个角色一个文档，内含多条操作
+    assets/templates/<模板名>.json               动作模板，角色文档用 @模板名 引用
+    assets/pre_actions.json                      超前批（排在盾档之后、所有非盾角色之前）
+    assets/post_actions.json                     兜底动作（排在所有角色之后，优先级最低）
 
 产出：
     build/characters/<中文名>.json   每个角色一个文件
@@ -159,8 +159,8 @@ def main():
     pre_specs = load_json(PRE) if os.path.exists(PRE) else []
     post_specs = load_json(POST) if os.path.exists(POST) else []
 
-    # 出场次序分四段：盾档 → 先手动作（超前批，火神那批）→ 其余定位 → 兜底动作。
-    # 盾永远最先；先手动作排在盾之后、所有非盾角色之前。
+    # 出场次序分四段：盾档 → 超前批（火神那批）→ 其余定位 → 兜底动作。
+    # 盾永远最先；超前批排在盾之后、所有非盾角色之前。
     shields = [f for f in ranked if f["role"] == "盾"]
     others = [f for f in ranked if f["role"] != "盾"]
 

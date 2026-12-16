@@ -1,0 +1,13 @@
+{
+ "duration": 15,
+ "version": "7.3",
+ "operations": [
+  {
+   "name": "安娜丝塔夏主C",
+   "condition": "!in-party(米提亚) && !in-party(莱欧斯利) && !in-party(赛诺) && !in-party(桑多涅) && e-ready(安娜丝塔夏) && since(安娜丝塔夏主C) > 15",
+   "action": "e(hold), wait(0.3), q, @A5, @E03, @A5"
+  }
+ ],
+ "confidence": "低",
+ "note": "站场主C：长按 E 荣耀（15 秒，普攻变五段冰伤）→ Q → A5 → EEE → A 循环。队伍里没有米提亚、莱欧斯利、赛诺、桑多涅时才走这条；有别人站场就改走副C档。长按 E 之后的特殊 E 与普攻循环写法待实测。手法来自攻略，未实测。"
+}

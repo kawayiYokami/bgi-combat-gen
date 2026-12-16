@@ -1,0 +1,13 @@
+{
+ "duration": 20,
+ "version": "7.3",
+ "operations": [
+  {
+   "name": "安娜丝塔夏",
+   "condition": "(in-party(米提亚) || in-party(莱欧斯利) || in-party(赛诺) || in-party(桑多涅)) && e-ready(安娜丝塔夏) && since(安娜丝塔夏) > 15",
+   "action": "e, wait(0.3), q"
+  }
+ ],
+ "confidence": "低",
+ "note": "副C：点按 E 慈爱，苍星圣冕 20 秒跟随场上角色；Q 致新世界强化全队星烁反应。E CD 15 / Q CD 15。队伍里有米提亚、莱欧斯利、赛诺、桑多涅之一时才走这条；一个都没有时改走主C档。手法来自攻略，未实测。"
+}

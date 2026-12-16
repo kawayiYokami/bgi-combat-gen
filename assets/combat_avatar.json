@@ -2201,5 +2201,42 @@
       "瓦列里",
       "Valeriy"
     ]
+  },
+  {
+    "id": "10000136",
+    "name": "米提亚",
+    "nameEn": "Mitya",
+    "weapon": "10",
+    "skillCD": 18,
+    "burstCD": 15,
+    "alias": [
+      "米提亚",
+      "Mitya"
+    ]
+  },
+  {
+    "id": "10000147",
+    "name": "达妮卡",
+    "nameEn": "Danica",
+    "weapon": "11",
+    "skillCD": 18,
+    "burstCD": 15,
+    "alias": [
+      "达妮卡",
+      "Danica"
+    ]
+  },
+  {
+    "id": "10000149",
+    "name": "安娜丝塔夏",
+    "nameEn": "Anastasya",
+    "weapon": "12",
+    "skillCD": 15,
+    "skillHoldCD": 15,
+    "burstCD": 15,
+    "alias": [
+      "安娜丝塔夏",
+      "Anastasya"
+    ]
   }
 ]

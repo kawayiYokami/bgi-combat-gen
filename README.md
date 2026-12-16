@@ -32,7 +32,7 @@ python scripts/check.py                                  # 只做语法检查
 | --- | --- |
 | 角色动作 | `assets/characters/<定位>/<角色名>.json` |
 | 动作模板 | `assets/templates/<模板名>.json` |
-| 先手动作 | `assets/pre_actions.json` |
+| 超前批 | `assets/pre_actions.json` |
 | 兜底动作 | `assets/post_actions.json` |
 
 定位目录决定出场段位：`盾` → `奶` → `副C` → `辅助` → `主C`，盾永远最先。一个角色可以有多套动作，靠条件与顺序分流。
@@ -49,7 +49,7 @@ python scripts/check.py                                  # 只做语法检查
 └── assets/
     ├── characters/           角色文档，按定位分目录
     ├── templates/            动作模板
-    ├── pre_actions.json      先手动作
+    ├── pre_actions.json      超前批
     ├── post_actions.json     兜底动作
     └── combat_avatar.json    官方角色表，只用于登场顺序排序
 ```
@@ -57,5 +57,5 @@ python scripts/check.py                                  # 只做语法检查
 ## 说明
 
 - 动作口径以实战效果为准，不照搬官方内置连招。
-- 当前覆盖 120 个角色。新增角色按同样的文档格式补一份即可参与排序。
+- 当前覆盖 124 个角色。新增角色按同样的文档格式补一份即可参与排序。
 - 策略按「条件 + 优先级」驱动：每轮从高优先级往下扫，执行第一个条件成立的完整动作，然后重新扫描。
