@@ -116,6 +116,7 @@ def collect_characters():
                     "name": op.get("name") or zh,
                     "condition": op.get("condition") or f"e-ready({zh})",
                     "action": expand(op["action"]),
+                    "last": bool(op.get("last")),
                 }
                 for op in doc["operations"]
             ]
@@ -168,21 +169,39 @@ def main():
     actions = []
     cursor = 0
 
+    def emit(ent, frag, index):
+        ent["_index"] = index
+        actions.append({
+            "Name": ent["name"],
+            "Character": frag["character"],
+            "Index": index,
+            "Condition": {"Expression": ent["condition"]},
+            "Action": ent["action"],
+        })
+
     def append_frag(frag):
         nonlocal cursor
         cursor += 10
         frag["priority"] = cursor
-        for k, ent in enumerate(frag["entries"]):
-            actions.append({
-                "Name": ent["name"],
-                "Character": frag["character"],
-                "Index": cursor + k,
-                "Condition": {"Expression": ent["condition"]},
-                "Action": ent["action"],
-            })
+        k = 0
+        for ent in frag["entries"]:
+            if ent.get("last"):
+                continue
+            emit(ent, frag, cursor + k)
+            k += 1
+
+    def flush_last(frags):
+        """单条写了 "last": true 的操作，排到同一定位段的最后。"""
+        nonlocal cursor
+        for frag in frags:
+            for ent in frag["entries"]:
+                if ent.get("last"):
+                    cursor += 10
+                    emit(ent, frag, cursor)
 
     for frag in shields:
         append_frag(frag)
+    flush_last(shields)
 
     for spec in pre_specs:
         cursor += 10
@@ -194,8 +213,16 @@ def main():
             "Action": expand(spec["action"]),
         })
 
-    for frag in others:
-        append_frag(frag)
+    i = 0
+    while i < len(others):
+        role = others[i]["role"]
+        group = []
+        while i < len(others) and others[i]["role"] == role:
+            group.append(others[i])
+            i += 1
+        for frag in group:
+            append_frag(frag)
+        flush_last(group)
 
     for spec in post_specs:
         cursor += 10
@@ -226,11 +253,11 @@ def main():
                 {
                     "Name": ent["name"],
                     "Character": frag["character"],
-                    "Index": frag["priority"] + k,
+                    "Index": ent["_index"],
                     "Condition": {"Expression": ent["condition"]},
                     "Action": ent["action"],
                 }
-                for k, ent in enumerate(frag["entries"])
+                for ent in frag["entries"]
             ],
         }
         with open(os.path.join(CHAR_DIR, f"{frag['character']}.json"), "w", encoding="utf-8") as f:

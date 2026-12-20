@@ -1,0 +1,19 @@
+{
+ "duration": 30,
+ "version": "7.3",
+ "operations": [
+  {
+   "name": "达妮卡提前E",
+   "condition": "e-ready(达妮卡) && since(达妮卡提前E) > 300",
+   "action": "e, wait(0.3)"
+  },
+  {
+   "name": "达妮卡副C",
+   "last": true,
+   "condition": "e-ready(达妮卡) && since(达妮卡副C) > 15",
+   "action": "e, wait(0.3), q"
+  }
+ ],
+ "confidence": "低",
+ "note": "副C档两条：①提前E 排副C最前，300 秒只放一次，用来启动她的星反应捕获；②常规 EQ 靠 last 排到副C末尾，15 秒一轮，紧接在主C前面出场。两条的 since 各算各的（达妮卡提前E 的 300 秒不计入达妮卡副C 的 15 秒）。她不像其他盾能开场直接套盾，必须由副C把星反应打出来才能套盾，所以放在副C档而不是盾档。手法来自实测反馈，未完全实测。"
+}

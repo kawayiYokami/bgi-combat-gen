@@ -3,11 +3,16 @@
  "version": "7.2",
  "operations": [
   {
-   "name": "米提亚主C",
-   "condition": "!in-party(莱欧斯利) && !in-party(赛诺) && !in-party(桑多涅) && e-ready(米提亚) && since(米提亚主C) > 18",
-   "action": "e(hold), wait(0.3), q, wait(0.3), charge(2.5)"
+   "name": "米提亚主CE",
+   "condition": "!in-party(莱欧斯利) && !in-party(赛诺) && !in-party(桑多涅) && e-ready(米提亚) && since(米提亚主CE) > 15",
+   "action": "e(hold), charge(3), wait(1)"
+  },
+  {
+   "name": "米提亚主CQ",
+   "condition": "!in-party(莱欧斯利) && !in-party(赛诺) && !in-party(桑多涅) && q-ready(米提亚) && since(米提亚主CQ) > 15",
+   "action": "q, charge(3), wait(1)"
   }
  ],
  "confidence": "低",
- "note": "站场主C：长按 E 过载炉心 → Q 给 3 枚信标 → 长按普攻特重击消耗信标（每枚约 0.6 秒）。队伍里没有莱欧斯利、赛诺、桑多涅时才走这条；有别人站场就改走副C档。特重击时长与按键实现待实测（BGI 的 e(hold) 是长按 E，charge 是长按左键）。手法来自 TapTap 青枫攻略，未实测。"
+ "note": "站场主C拆成两条，各自卡 15 秒。E 条：长按 E（e(hold)）→ 长按左键 3 秒（charge(3)）→ 松开后等 1 秒；Q 条：按 Q → 长按左键 3 秒（charge(3)）→ 松开后等 1 秒。长按后 1 秒内无法使用元素爆发，所以松开后必须等 1 秒，不等会卡手。两条都只在队伍里没有莱欧斯利、赛诺、桑多涅时才走；有别人站场就改走副C档。动作按实测反馈调整。"
 }
