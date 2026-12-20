@@ -948,9 +948,18 @@
    "Character": "安娜丝塔夏",
    "Index": 870,
    "Condition": {
-    "Expression": "!in-party(米提亚) && !in-party(莱欧斯利) && !in-party(赛诺) && !in-party(桑多涅) && e-ready(安娜丝塔夏) && since(安娜丝塔夏主C) > 15"
+    "Expression": "!in-party(米提亚) && !in-party(莱欧斯利) && !in-party(赛诺) && !in-party(桑多涅) && e-ready(安娜丝塔夏) && q-ready(安娜丝塔夏) && since(安娜丝塔夏主C) > 15"
    },
-   "Action": "e(hold), wait(0.3), q, keypress(VK_LBUTTON), wait(0.1), keypress(VK_LBUTTON), wait(0.1), keypress(VK_LBUTTON), wait(0.1), keypress(VK_LBUTTON), wait(0.1), keypress(VK_LBUTTON), wait(0.1), keypress(VK_E), wait(0.1), keypress(VK_E), wait(0.1), keypress(VK_E), wait(0.1), keypress(VK_LBUTTON), wait(0.1), keypress(VK_LBUTTON), wait(0.1), keypress(VK_LBUTTON), wait(0.1), keypress(VK_LBUTTON), wait(0.1), keypress(VK_LBUTTON), wait(0.1)"
+   "Action": "e(hold), q, attack(2.5), keypress(VK_E), wait(0.8), keypress(VK_E), wait(0.8), keypress(VK_E), wait(0.8), attack(2.5)"
+  },
+  {
+   "Name": "安娜丝塔夏主C无Q",
+   "Character": "安娜丝塔夏",
+   "Index": 871,
+   "Condition": {
+    "Expression": "!in-party(米提亚) && !in-party(莱欧斯利) && !in-party(赛诺) && !in-party(桑多涅) && e-ready(安娜丝塔夏) && !q-ready(安娜丝塔夏) && since(安娜丝塔夏主C无Q) > 15"
+   },
+   "Action": "e(hold), attack(10)"
   },
   {
    "Name": "薇斯纳",
